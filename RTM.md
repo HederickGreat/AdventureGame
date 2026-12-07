@@ -32,3 +32,16 @@
 | AGB-NFR-003 | Input and target checks, EOF handling | Input tests; malformed-command scenarios | PARTIAL | Supported invalid input handled |
 
 **Evidence (2026-12-07):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through E behaved as expected.
+
+## Lesson 03 — State, Darkness, and the Grue
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-005 | `Room.IsLit` and guarded `ShowRoom` | Dark entry and direct helper inspection | PARTIAL | Visibility without a Lamp is implemented; active illumination is deferred |
+| AGB-FR-006 | `Player.ReturnDirection`, Grue phase before domain effects | `GrueCommandTests`, manual retreat and wrong-way GO | PARTIAL | No-Lamp hazard slice implemented; Lamp exceptions and light-loss cases remain |
+| AGB-FR-003–004 | Existing `Player.TryMove` with return tracking | Movement test; lit-room failure and retreat scenarios | PARTIAL | Current room graph works; doors and blocked passages are later requirements |
+| AGB-FR-024 | Grue defeat exits the command loop | `GrueCommandTests` fatal movement and TAKE paths | PARTIAL | Grue defeat is implemented; other causes of defeat are not introduced here |
+| AGB-FR-002 | Lit-room `ShowRoom`, guarded dark displays | Enter dark Archive; LOOK in Gallery | PARTIAL | Full visibility behavior will include active light sources |
+| AGB-NFR-006 | `DescribeGrueEncounter` with command-sensitive text | GO, DROP and INVENTORY scenarios | VERIFIED | Exact wording is illustrative |
+
+**Evidence (2026-12-07):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
