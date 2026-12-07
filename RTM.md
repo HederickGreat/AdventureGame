@@ -11,3 +11,24 @@
 | AGB-NFR-001–003 | Interactive console and input guards | xUnit `InputTests` plus manual grammar and EOF scenarios | PARTIAL | Text feedback, case-insensitive input, introductory command set |
 | AGB-RULE-003 | Persistent `CurrentRoom` reference | xUnit room-identity and inspection tests; manual move / LOOK | PARTIAL | Persistent location state |
 **Evidence (2026-12-06):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and all manual scenarios behaved as expected.
+
+## Lesson 02 — Items, Take, Drop, and Inventory
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-008 | `Room.Items`, `PlaceItem`, `ShowRoom` | Room-collection test; Gallery LOOK | VERIFIED | Several collectible items in one room |
+| AGB-FR-009 | `Player.TryTake`, TAKE branch | Transfer and rejection tests; manual TAKE | VERIFIED | Current-room item selection |
+| AGB-FR-010 | `Player.Inventory`, `ShowInventory` | Multi-item test; empty and populated INVENTORY | VERIFIED | Multi-item possession and display |
+| AGB-FR-011 | `Player.TryDrop`, `Room.PlaceItem`, DROP branch | Drop/retake test; manual route | VERIFIED | Transfer to the current room |
+| AGB-RULE-001 | Initial placement and transfer operations | Source/destination membership checks | PARTIAL | Cross-room duplicate setup is not prevented |
+| AGB-RULE-002 | `TryTake`, `TryDrop` | Transfer and rejection tests | VERIFIED | Original reference moves between collections |
+| AGB-RULE-003 | Persistent room and player collections | Travel/drop/retake tests; manual route | PARTIAL | Item changes persist in this lesson's world |
+| AGB-FR-002 | Extended `ShowRoom` | LOOK in the three visible rooms | PARTIAL | Dark-room visibility not implemented |
+| AGB-FR-001 | Inherited `Room.Connect` | Room-connection regression tests | VERIFIED | Three interconnected rooms remain |
+| AGB-FR-003 | Inherited `TryMove`, GO | Movement regression tests and manual route | PARTIAL | Closed-door blocking not implemented |
+| AGB-FR-004 | Inherited `TryMove`, GO | Invalid-direction and absent-exit tests | PARTIAL | Doors and other blockers not modeled |
+| AGB-NFR-001 | Console command loop | Manual command scenarios | VERIFIED | Text interface |
+| AGB-NFR-002 | `TryTake`, `TryDrop`, console messages | Success and rejection scenarios | PARTIAL | Supported commands give feedback |
+| AGB-NFR-003 | Input and target checks, EOF handling | Input tests; malformed-command scenarios | PARTIAL | Supported invalid input handled |
+
+**Evidence (2026-12-07):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through E behaved as expected.
