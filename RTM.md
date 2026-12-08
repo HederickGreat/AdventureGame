@@ -45,3 +45,18 @@
 | AGB-NFR-006 | `DescribeGrueEncounter` with command-sensitive text | GO, DROP and INVENTORY scenarios | VERIFIED | Exact wording is illustrative |
 
 **Evidence (2026-12-07):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
+
+## Lesson 04 — Command Refactoring
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-001–004 | Inherited Room/Player operations; GO and LOOK command classes | Movement and console regression scenarios | PARTIAL | Existing dungeon slice retained; blocked doors are later requirements |
+| AGB-FR-005–006 | Inherited lighting and return direction; centralized Grue branch | Existing Grue tests; fatal/retreat manual scenarios | PARTIAL | Lamp illumination and reactivation remain deferred |
+| AGB-FR-008–011; AGB-RULE-001–003 | Player inventory and transfers delegated by TAKE/DROP | `CommandDispatchTests`, inherited item identity tests | VERIFIED | No new physical-item representation or transfer rule |
+| AGB-FR-024 | Existing Grue termination in `Program.Main` | Fatal GO/TAKE console tests | PARTIAL | Grue defeat only; other defeat conditions remain outside this slice |
+| AGB-FR-025 | `QUIT` retained in `Program.Main` | Quit and EOF scenarios from existing tests and manual runs | VERIFIED | Same voluntary end-of-session behavior |
+| AGB-NFR-001–003 | Verb lookup, per-command syntax checks, preserved domain errors | Malformed/unknown syntax and lit-room error scenarios | PARTIAL | Current six-command vocabulary only |
+| AGB-NFR-006 | `ICommand.DescribeInterruptedAttempt` implementations | Added narrative assertions and manual Grue scenarios | VERIFIED | Narration is command-sensitive; exact wording remains illustrative |
+| AGB-NFR-005 | Existing C# application and xUnit solution | `dotnet build` and `dotnet test` steps | VERIFIED | Application and tests build and pass |
+
+**Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through E behaved as expected.
