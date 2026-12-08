@@ -74,3 +74,19 @@
 | AGB-NFR-005 | Existing application and test solution | `dotnet build`, `dotnet test`, `dotnet run` steps | PARTIAL | Final repository delivery is a course-end requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through J behaved as expected.
+
+## Lesson 06 — Doors, Keys, and Locks
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-001-004 | Storage connection, Door association, `Player.TryMove` | Door-state and blocked/allowed movement tests; play path | VERIFIED | The Room graph remains reciprocal; movement is blocked while Door is closed |
+| AGB-FR-014 | `Door.IsLocked`, `Door.IsOpen`, guarded `TryOpen` | Locked-door direct tests and manual attempt | PARTIAL | Locked Door implemented; the required treasure chest is not yet present |
+| AGB-FR-015 | Compatible Item reference, `Door.TryOpen`, `OpenCommand` | Exact-key and non-consumption test; play path | PARTIAL | Door slice supports inventory checking and unlocking; the final chest is not yet implemented |
+| AGB-FR-016 | Unlocked and repeated Door opening | Unlocked-door and repeated-OPEN assertions | PARTIAL | Door slice implemented; other openable objects are not yet built |
+| AGB-FR-005-007 | Existing `HasLight`, Lamp, command-start hazard | Archive visibility and OPEN-in-darkness scenarios | VERIFIED | Inherited illumination and Grue behavior are preserved |
+| AGB-RULE-001-003 | Existing item transfers, shared Door instance, guarded state | Identity and state-persistence tests | VERIFIED | Key remains carried, and Door state persists without duplicated objects |
+| AGB-RULE-004 | `OpenCommand` ordinary target lookup and Door failures | Missing-target and wrong-Key scenarios | PARTIAL | OPEN handles unsupported targets; additional final-game capabilities remain |
+| AGB-NFR-002-003, AGB-NFR-006 | OPEN feedback, grammar and interrupted-attempt narration | Console-input and Grue precedence tests | PARTIAL | Other final-game commands remain deferred |
+| AGB-NFR-005 | Existing source and test projects | `dotnet build`, `dotnet test`, `dotnet run` steps | PARTIAL | Final repository delivery is a course-end requirement |
+
+**Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
