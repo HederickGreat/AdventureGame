@@ -60,3 +60,17 @@
 | AGB-NFR-005 | Existing C# application and xUnit solution | `dotnet build` and `dotnet test` steps | VERIFIED | Application and tests build and pass |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through E behaved as expected.
+
+## Lesson 05 — Lamp
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-002, AGB-FR-005 | `HasLight`, `ShowRoom(Player)`, GO/LOOK display calls | Captured Archive output with carried and dropped active Lamp | VERIFIED | Both inventory and current-room Lamps contribute illumination |
+| AGB-FR-006 | Inline reactivation exception and centralized Grue branch | Reactivation with LOOK, unsafe USE, malformed USE, and SOUTH retreat after switch-off | VERIFIED | Light is checked before exceptional action tests |
+| AGB-FR-007 | `Lamp.Toggle`, `Player.FindItem`, `UseCommand` | On/off, dropped-Lamp illumination and recovery assertions | VERIFIED | Lamp must be carried to toggle, not to emit light |
+| AGB-FR-008-011; AGB-RULE-001-003 | Inherited transfer methods and one Lamp instance | Reference-identity tests and TAKE/DROP scenarios | VERIFIED | Transfers preserve Lamp identity and switch state |
+| AGB-FR-012-013; AGB-RULE-004-005 | USE grammar and Lamp-specific operation | Normal unsupported-USE, uncarried-target, and absent-target checks | PARTIAL | Potion and Weapon use effects remain outside this lesson |
+| AGB-NFR-002-003, AGB-NFR-006 | USE feedback and `DescribeInterruptedAttempt` | Input, narrative, and precedence tests | PARTIAL | The game still implements a subset of final commands and outcomes |
+| AGB-NFR-005 | Existing application and test solution | `dotnet build`, `dotnet test`, `dotnet run` steps | PARTIAL | Final repository delivery is a course-end requirement |
+
+**Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through J behaved as expected.
