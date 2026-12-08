@@ -90,3 +90,17 @@
 | AGB-NFR-005 | Existing source and test projects | `dotnet build`, `dotnet test`, `dotnet run` steps | PARTIAL | Final repository delivery is a course-end requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
+
+## Lesson 07 — Levers and World-State
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-017 | Lever, `Room.PlaceLever`, `InteractCommand` | Direct state tests and console activation/repetition scenarios | VERIFIED | The Lever slice enables a previously unavailable passage; other interactive objects remain outside this lesson |
+| AGB-FR-001-004 | Workshop, validated reciprocal `Room.Connect`, inherited `TryMove` | Initial-null, reciprocal-identity, before/after GO, and post-interaction Door travel checks | VERIFIED | Connection creation is delegated to Room; existing movement and Door checks remain |
+| AGB-FR-002; AGB-FR-005 | Guarded `ShowRoom(Player)` with Lever status | Visible Storage and inherited dark Archive checks | VERIFIED | Every local Lever appears only through visible-room formatting |
+| AGB-FR-006; AGB-NFR-006 | Inherited central hazard and new interrupted INTERACT narration | Dark-Archive and malformed-command console tests | VERIFIED | INTERACT is unsafe in unlit darkness unless general established exceptions apply |
+| AGB-RULE-001; AGB-RULE-003 | Lever placement guard, derived `IsActivated`, persistent Room links | Local name lookup, remote command rejection, multiple placement, duplicate-name rejection, activation, and repeated-interaction checks | VERIFIED | Workshop is not recreated; connected Room identities persist |
+| AGB-RULE-004; AGB-NFR-002-003 | INTERACT syntax and unsupported-target feedback | Grammar and normal-failure checks | PARTIAL | Additional capabilities of the completed game remain unfinished |
+| AGB-NFR-005 | Existing source project, tests, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Final-repository delivery is a course-end requirement |
+
+**Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
