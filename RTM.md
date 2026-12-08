@@ -104,3 +104,18 @@
 | AGB-NFR-005 | Existing source project, tests, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Final-repository delivery is a course-end requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
+
+## Lesson 08 — Goblins
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-018 | `Room.Goblins`, `PlaceGoblin`, Workshop Goblin | Placement, unplaced direct-call, and visibility tests | PARTIAL | Current slice stores Goblins; broader creature variety remains |
+| AGB-FR-019 | `Goblin.GuardedDirection`, `FindGuard` | Registered, unplaced, remote, and unguarded cases | PARTIAL | Grue remains distinct; Goblin removal follows with Weapon |
+| AGB-FR-020 | `Player.ReceiveGoblinAttack`, `Goblin.TryBlockPassage` | First and repeated `GO EAST`, state assertions | PARTIAL | Wounding and defeat implemented; defeated-Goblin passage behavior is deferred |
+| AGB-FR-003-004 | Door-aware, Goblin-aware `Player.TryMove` | Blocked location and direction; post-retreat NORTH assertions | VERIFIED | Current lesson's movement slice only |
+| AGB-FR-024 | `Player.IsDefeated`, Program post-command termination | Fatal console test and inherited Grue tests | VERIFIED | Fatal Goblin path and existing Grue path end play |
+| AGB-FR-005-006; AGB-NFR-006 | Guarded room display; existing command-start Grue logic | Player-based dark-room display and Grue regression tests | VERIFIED | Creature details remain concealed without illumination |
+| AGB-RULE-003; AGB-NFR-002-003 | Player condition and clear encounter messages | Wounded retreat and malformed-command regressions | PARTIAL | Persistent Player condition is added; full-game rules remain in progress |
+| AGB-NFR-005 | Existing source project, test project, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Final repository delivery remains a later course requirement |
+
+**Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through G behaved as expected.
