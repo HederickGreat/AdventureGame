@@ -134,3 +134,23 @@
 | AGB-NFR-005 | Cumulative source and build instructions | `dotnet build` and `dotnet test` | PARTIAL | Final repository buildability remains a course-end deliverable |
 
 **Evidence (2026-12-09):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through I behaved as expected.
+
+## Lesson 10 — Treasure Chests and Victory
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-021 | `TreasureChest`, `Room.PlaceChest`, Inner Hall setup | Initial containment and locked-state tests | VERIFIED | Chest contains Treasure before release |
+| AGB-FR-022 | `TreasureChest.TryOpen`, `Room.PlaceItem`, inherited TAKE | Pre-opening rejection, single release, transfer tests | VERIFIED | Treasure is inaccessible to TAKE until release |
+| AGB-FR-023 | `Player.Carries(treasure)` in `Program.Main` | Winning console path and no-premature-win test | VERIFIED | Victory uses designated object identity |
+| AGB-FR-014, AGB-FR-015, AGB-FR-016 | `IOpenable`, Door, TreasureChest, OpenCommand | Missing/wrong Key, repeat OPEN, Door regression | VERIFIED | Door behavior is preserved; Chest Key is not consumed |
+| AGB-FR-009-011 | `Room.Items`, `Player.TryTake`, `Player.Inventory` | Treasure transfer and noncollectible Chest cases | VERIFIED | Uses inherited Item-transfer operations |
+| AGB-RULE-001-003 | Contained reference, Room collection, Player inventory | Identity/location assertions and repeated OPEN | VERIFIED | Same Treasure instance persists across locations |
+| AGB-RULE-004-005 | `IOpenable` shared capability with distinct implementations | Interface lookup and unsupported TAKE/OPEN cases | VERIFIED | Objects differ in applicable actions and effects |
+| AGB-FR-005-006 | Existing Grue check and guarded `ShowRoom(Player)` | Dark OPEN, malformed OPEN, hidden-Chest tests | VERIFIED | Inherited behavior receives targeted regression checks |
+| AGB-FR-020; AGB-FR-024 | Inherited Goblin and Program defeat path | Weapon traversal and fatal-Goblin paths | VERIFIED | No new movement or Goblin code required |
+| AGB-FR-025 | Existing QUIT branch | Separate quit scenario and post-Victory QUIT suppression | VERIFIED | QUIT remains normal game control |
+| AGB-NFR-002-003 | OPEN error and success feedback | Console and domain rejection cases | VERIFIED | Recognized but unavailable targets do not cause ordinary crashes |
+| AGB-NFR-004 | Full winning route and separate Grue/Goblin/QUIT paths | Manual scenarios A through I | VERIFIED | Repeatable demonstration paths executed |
+| AGB-NFR-005 | Existing solution plus build/run commands | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Updated to VERIFIED after the clean-clone check in the final submission step |
+
+**Evidence (2026-12-09):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through I behaved as expected.
