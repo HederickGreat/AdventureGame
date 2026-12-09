@@ -119,3 +119,18 @@
 | AGB-NFR-005 | Existing source project, test project, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Final repository delivery remains a later course requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through G behaved as expected.
+
+## Lesson 09 — Potions and Weapons
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-012 | `Item.TryUse`, `UseCommand.Execute`, Player inventory selection | Virtual-use and command scenarios | VERIFIED | A well-formed USE delegates to the selected carried Item |
+| AGB-FR-013 | Lamp, Potion, and Weapon overrides; Player recovery | Lamp, healthy/wounded Potion, and Weapon tests | VERIFIED | Healing consumes Potion only on success |
+| AGB-FR-020 | `Weapon.TryUse`, `Room.RemoveGoblin`, existing `FindGuard`, `Player.TryMove` | Defeat, remote target, and post-defeat movement cases | VERIFIED | The previously guarded exit becomes passable |
+| AGB-FR-006-007 | Existing Grue check, Lamp exception, Lamp override | Dark unsafe USE and Lamp toggle regressions | VERIFIED | Grue evaluation remains before normal use |
+| AGB-FR-009-011; AGB-RULE-001-002 | Room placements and Player TAKE/DROP/consumption | Potion identity and Weapon retention assertions | VERIFIED | Consumed Potion leaves inventory; ordinary transfers remain |
+| AGB-RULE-003-005 | Player and Goblin state transitions; base fallback and overrides | Repeat-use and persistent removal cases | VERIFIED | Different Items respond differently to USE |
+| AGB-NFR-002-004 | USE feedback; automated and manual scenarios | Normal, rejected, and interrupted outcomes | PARTIAL | Full course scenario includes Treasure and Victory |
+| AGB-NFR-005 | Cumulative source and build instructions | `dotnet build` and `dotnet test` | PARTIAL | Final repository buildability remains a course-end deliverable |
+
+**Evidence (2026-12-09):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through I behaved as expected.
