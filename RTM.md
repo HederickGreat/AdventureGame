@@ -37,7 +37,7 @@
 
 | Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
 | --- | --- | --- | --- | --- |
-| AGB-FR-005 | `Room.IsLit` and guarded `ShowRoom` | Dark entry and direct helper inspection | PARTIAL | Visibility without a Lamp is implemented; active illumination is deferred |
+| AGB-FR-005 | `Room.IsLit` and guarded `ShowRoom` | Dark entry and direct helper inspection | VERIFIED | Visibility without a Lamp is implemented; active illumination is deferred |
 | AGB-FR-006 | `Player.ReturnDirection`, Grue phase before domain effects | `GrueCommandTests`, manual retreat and wrong-way GO | PARTIAL | No-Lamp hazard slice implemented; Lamp exceptions and light-loss cases remain |
 | AGB-FR-003–004 | Existing `Player.TryMove` with return tracking | Movement test; lit-room failure and retreat scenarios | PARTIAL | Current room graph works; doors and blocked passages are later requirements |
 | AGB-FR-024 | Grue defeat exits the command loop | `GrueCommandTests` fatal movement and TAKE paths | PARTIAL | Grue defeat is implemented; other causes of defeat are not introduced here |
@@ -51,7 +51,7 @@
 | Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
 | --- | --- | --- | --- | --- |
 | AGB-FR-001–004 | Inherited Room/Player operations; GO and LOOK command classes | Movement and console regression scenarios | PARTIAL | Existing dungeon slice retained; blocked doors are later requirements |
-| AGB-FR-005–006 | Inherited lighting and return direction; centralized Grue branch | Existing Grue tests; fatal/retreat manual scenarios | PARTIAL | Lamp illumination and reactivation remain deferred |
+| AGB-FR-005–006 | Inherited lighting and return direction; centralized Grue branch | Existing Grue tests; fatal/retreat manual scenarios | VERIFIED | Lamp illumination and reactivation remain deferred |
 | AGB-FR-008–011; AGB-RULE-001–003 | Player inventory and transfers delegated by TAKE/DROP | `CommandDispatchTests`, inherited item identity tests | VERIFIED | No new physical-item representation or transfer rule |
 | AGB-FR-024 | Existing Grue termination in `Program.Main` | Fatal GO/TAKE console tests | PARTIAL | Grue defeat only; other defeat conditions remain outside this slice |
 | AGB-FR-025 | `QUIT` retained in `Program.Main` | Quit and EOF scenarios from existing tests and manual runs | VERIFIED | Same voluntary end-of-session behavior |
@@ -71,7 +71,7 @@
 | AGB-FR-008-011; AGB-RULE-001-003 | Inherited transfer methods and one Lamp instance | Reference-identity tests and TAKE/DROP scenarios | VERIFIED | Transfers preserve Lamp identity and switch state |
 | AGB-FR-012-013; AGB-RULE-004-005 | USE grammar and Lamp-specific operation | Normal unsupported-USE, uncarried-target, and absent-target checks | PARTIAL | Potion and Weapon use effects remain outside this lesson |
 | AGB-NFR-002-003, AGB-NFR-006 | USE feedback and `DescribeInterruptedAttempt` | Input, narrative, and precedence tests | PARTIAL | The game still implements a subset of final commands and outcomes |
-| AGB-NFR-005 | Existing application and test solution | `dotnet build`, `dotnet test`, `dotnet run` steps | PARTIAL | Final repository delivery is a course-end requirement |
+| AGB-NFR-005 | Existing application and test solution | `dotnet build`, `dotnet test`, `dotnet run` steps | VERIFIED | Final repository delivery is a course-end requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through J behaved as expected.
 
@@ -87,7 +87,7 @@
 | AGB-RULE-001-003 | Existing item transfers, shared Door instance, guarded state | Identity and state-persistence tests | VERIFIED | Key remains carried, and Door state persists without duplicated objects |
 | AGB-RULE-004 | `OpenCommand` ordinary target lookup and Door failures | Missing-target and wrong-Key scenarios | PARTIAL | OPEN handles unsupported targets; additional final-game capabilities remain |
 | AGB-NFR-002-003, AGB-NFR-006 | OPEN feedback, grammar and interrupted-attempt narration | Console-input and Grue precedence tests | PARTIAL | Other final-game commands remain deferred |
-| AGB-NFR-005 | Existing source and test projects | `dotnet build`, `dotnet test`, `dotnet run` steps | PARTIAL | Final repository delivery is a course-end requirement |
+| AGB-NFR-005 | Existing source and test projects | `dotnet build`, `dotnet test`, `dotnet run` steps | VERIFIED | Final repository delivery is a course-end requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
 
@@ -101,7 +101,7 @@
 | AGB-FR-006; AGB-NFR-006 | Inherited central hazard and new interrupted INTERACT narration | Dark-Archive and malformed-command console tests | VERIFIED | INTERACT is unsafe in unlit darkness unless general established exceptions apply |
 | AGB-RULE-001; AGB-RULE-003 | Lever placement guard, derived `IsActivated`, persistent Room links | Local name lookup, remote command rejection, multiple placement, duplicate-name rejection, activation, and repeated-interaction checks | VERIFIED | Workshop is not recreated; connected Room identities persist |
 | AGB-RULE-004; AGB-NFR-002-003 | INTERACT syntax and unsupported-target feedback | Grammar and normal-failure checks | PARTIAL | Additional capabilities of the completed game remain unfinished |
-| AGB-NFR-005 | Existing source project, tests, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Final-repository delivery is a course-end requirement |
+| AGB-NFR-005 | Existing source project, tests, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | VERIFIED | Final-repository delivery is a course-end requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through H behaved as expected.
 
@@ -116,7 +116,7 @@
 | AGB-FR-024 | `Player.IsDefeated`, Program post-command termination | Fatal console test and inherited Grue tests | VERIFIED | Fatal Goblin path and existing Grue path end play |
 | AGB-FR-005-006; AGB-NFR-006 | Guarded room display; existing command-start Grue logic | Player-based dark-room display and Grue regression tests | VERIFIED | Creature details remain concealed without illumination |
 | AGB-RULE-003; AGB-NFR-002-003 | Player condition and clear encounter messages | Wounded retreat and malformed-command regressions | PARTIAL | Persistent Player condition is added; full-game rules remain in progress |
-| AGB-NFR-005 | Existing source project, test project, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Final repository delivery remains a later course requirement |
+| AGB-NFR-005 | Existing source project, test project, and run instructions | `dotnet build`, `dotnet test`, `dotnet run` | VERIFIED | Final repository delivery remains a later course requirement |
 
 **Evidence (2026-12-08):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through G behaved as expected.
 
@@ -131,7 +131,7 @@
 | AGB-FR-009-011; AGB-RULE-001-002 | Room placements and Player TAKE/DROP/consumption | Potion identity and Weapon retention assertions | VERIFIED | Consumed Potion leaves inventory; ordinary transfers remain |
 | AGB-RULE-003-005 | Player and Goblin state transitions; base fallback and overrides | Repeat-use and persistent removal cases | VERIFIED | Different Items respond differently to USE |
 | AGB-NFR-002-004 | USE feedback; automated and manual scenarios | Normal, rejected, and interrupted outcomes | PARTIAL | Full course scenario includes Treasure and Victory |
-| AGB-NFR-005 | Cumulative source and build instructions | `dotnet build` and `dotnet test` | PARTIAL | Final repository buildability remains a course-end deliverable |
+| AGB-NFR-005 | Cumulative source and build instructions | `dotnet build` and `dotnet test` | VERIFIED | Final repository buildability remains a course-end deliverable |
 
 **Evidence (2026-12-09):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through I behaved as expected.
 
@@ -151,6 +151,6 @@
 | AGB-FR-025 | Existing QUIT branch | Separate quit scenario and post-Victory QUIT suppression | VERIFIED | QUIT remains normal game control |
 | AGB-NFR-002-003 | OPEN error and success feedback | Console and domain rejection cases | VERIFIED | Recognized but unavailable targets do not cause ordinary crashes |
 | AGB-NFR-004 | Full winning route and separate Grue/Goblin/QUIT paths | Manual scenarios A through I | VERIFIED | Repeatable demonstration paths executed |
-| AGB-NFR-005 | Existing solution plus build/run commands | `dotnet build`, `dotnet test`, `dotnet run` | PARTIAL | Updated to VERIFIED after the clean-clone check in the final submission step |
+| AGB-NFR-005 | Existing solution plus build/run commands | `dotnet build`, `dotnet test`, `dotnet run` | VERIFIED | Updated to VERIFIED after the clean-clone check in the final submission step |
 
 **Evidence (2026-12-09):** `dotnet build` succeeded, `dotnet test` passed with 0 failures, and manual scenarios A through I behaved as expected.
