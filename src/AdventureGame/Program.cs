@@ -15,11 +15,14 @@ public class Program
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
 		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
 		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
+		Room pantry = new Room("Pantry", "A cool little pantry with shelves of dusty jars.");
 
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 		gallery.Connect(EAST, storage);
 		workshop.Connect(EAST, innerHall);
+		entrance.Connect(SOUTH, pantry);
+		archive.Connect(WEST, pantry);
 
 		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
 		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
@@ -31,9 +34,13 @@ public class Program
 		gallery.PlaceItem(oldCoin);
 		gallery.PlaceItem(copperRing);
 		gallery.PlaceItem(lamp);
+		Lamp spareLamp = new Lamp("Spare Lamp", "A smaller backup lamp with a dim glass.");
+		gallery.PlaceItem(spareLamp);
 		archive.PlaceItem(brassToken);
 		archive.PlaceItem(ironKey);
 		gallery.AttachDoor(EAST, ironDoor);
+		Door woodenDoor = new Door("Wooden Door");
+		entrance.AttachDoor(SOUTH, woodenDoor);
 
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		storage.PlaceInteractable(lever);
